@@ -1,58 +1,47 @@
-ï»¿# pubmetricool
+[![arckhe-pubmetricool — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pubmetricool/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# pubmetricool
 
+Publicação em redes sociais (Instagram, TikTok, YouTube…) via **MCP da Metricool**, a partir da linha de comando / de um agente.
 
-PublicaêÂ§êÂ£o em redes sociais (Instagram, TikTok, YouTubeê¢â¬Â¦) via **MCP da Metricool**, a partir da linha de comando / de um agente.
-
-Documenta o que foi **testado de verdade** em 2026-08-19 ê¢â¬â um Reel + TikTok agendados ponta a ponta ê¢â¬â e o desenho da integraêÂ§êÂ£o com o pipeline `yt-pub-livesx`.
+Documenta o que foi **testado de verdade** em 2026-08-19 — um Reel + TikTok agendados ponta a ponta — e o desenho da integração com o pipeline `yt-pub-livesx`.
 
 ## Docs
 
 | Doc | O que responde |
 |---|---|
-| [`docs/mcp-setup.md`](docs/mcp-setup.md) | Conectar o MCP, as 9 ferramentas disponêÂ­veis, dados da marca |
-| [`docs/publicar-video.md`](docs/publicar-video.md) | O fluxo validado: master local ê¢â â host pêÂºblico ê¢â â agendamento |
-| [`docs/limites.md`](docs/limites.md) | Limites de contas, de publicaêÂ§êÂ£o, janela de analytics, MCP vs API |
-| [`docs/recursos.md`](docs/recursos.md) | O que dêÂ¡ e o que **nêÂ£o** dêÂ¡ pra fazer (responder mensagens, etc.) |
-| [`docs/integracao-yt-pub-livesx.md`](docs/integracao-yt-pub-livesx.md) | Proposta de integraêÂ§êÂ£o com o pipeline de clips |
-| [`docs/comparativo-blotato.md`](docs/comparativo-blotato.md) | Metricool vs Blotato ê¢â¬â quando cada uma vale |
-| [`docs/comparativo-zernio.md`](docs/comparativo-zernio.md) | Zernio ê¢â¬â API + MCP, $6/mêÂªs pro caso ARCKHÉ, hospeda mêÂ­dia |
+| [`docs/mcp-setup.md`](docs/mcp-setup.md) | Conectar o MCP, as 9 ferramentas disponíveis, dados da marca |
+| [`docs/publicar-video.md`](docs/publicar-video.md) | O fluxo validado: master local → host público → agendamento |
+| [`docs/limites.md`](docs/limites.md) | Limites de contas, de publicação, janela de analytics, MCP vs API |
+| [`docs/recursos.md`](docs/recursos.md) | O que dá e o que **não** dá pra fazer (responder mensagens, etc.) |
+| [`docs/integracao-yt-pub-livesx.md`](docs/integracao-yt-pub-livesx.md) | Proposta de integração com o pipeline de clips |
+| [`docs/comparativo-blotato.md`](docs/comparativo-blotato.md) | Metricool vs Blotato — quando cada uma vale |
+| [`docs/comparativo-zernio.md`](docs/comparativo-zernio.md) | Zernio — API + MCP, $6/mês pro caso ARCKHÉ AI, hospeda mídia |
 
 ## O fluxo, em 10 linhas
 
 ```bash
-# 1. master local (NêÆO baixar do YouTube ê¢â¬â ver docs/publicar-video.md)
+# 1. master local (NÃO baixar do YouTube — ver docs/publicar-video.md)
 cp /mnt/hd8t/yt-pub-lives/yt-pub-lives8/lives/<live_id>/clips/<arq>.mp4 ./reel.mp4
 
-# 2. host pêÂºblico (o Metricool sêÂ³ aceita URL direta de arquivo)
+# 2. host público (o Metricool só aceita URL direta de arquivo)
 gh release upload v1 reel.mp4 --repo linnoff88-dev/midia --clobber
-# ê¢â â https://github.com/linnoff88-dev/midia/releases/download/v1/reel.mp4
+# → https://github.com/linnoff88-dev/midia/releases/download/v1/reel.mp4
 
 # 3. agendar via MCP (no Claude Code, com o MCP conectado)
-#    createScheduledPost ê¢â â blogId 6745962, providers [instagram, tiktok],
+#    createScheduledPost → blogId 6745962, providers [instagram, tiktok],
 #    media [a URL acima], publicationDate {dateTime, timezone}
 ```
 
-O Metricool baixa o arquivo da URL e re-hospeda no CDN dele. A URL do GitHub sêÂ³ precisa responder no momento do agendamento.
+O Metricool baixa o arquivo da URL e re-hospeda no CDN dele. A URL do GitHub só precisa responder no momento do agendamento.
 
 ## Estado
 
-- ê¢Åâ¦ **Validado:** conexêÂ£o MCP, agendamento IG Reel + TikTok, GitHub Release como host, ediêÂ§êÂ£o de post agendado
-- ê¢Å¡Â ê¯Â¸Â **A validar:** uso do MCP por daemon nêÂ£o-interativo (ver [integraêÂ§êÂ£o](docs/integracao-yt-pub-livesx.md)), fluxo de aprovaêÂ§êÂ£o, se post multi-rede consome 1 ou N da cota mensal
-- ê¢ÂÅ **NêÂ£o existe:** responder mensagens/comentêÂ¡rios via MCP (ver [recursos](docs/recursos.md))
+- ✅ **Validado:** conexão MCP, agendamento IG Reel + TikTok, GitHub Release como host, edição de post agendado
+- ⚠️ **A validar:** uso do MCP por daemon não-interativo (ver [integração](docs/integracao-yt-pub-livesx.md)), fluxo de aprovação, se post multi-rede consome 1 ou N da cota mensal
+- ❌ **Não existe:** responder mensagens/comentários via MCP (ver [recursos](docs/recursos.md))
 
 ## Contexto
 
-Marca **ARCKHÉfuturos** êÂ· `blogId 6745962` êÂ· plano **Free**.
-MêÂ­dia hospedada em [`linnoff88-dev/midia`](https://github.com/linnoff88-dev/midia) (release `v1`).
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Marca **arckhefuturos** · `blogId 6745962` · plano **Free**.
+Mídia hospedada em [`linnoff88-dev/midia`](https://github.com/linnoff88-dev/midia) (release `v1`).
