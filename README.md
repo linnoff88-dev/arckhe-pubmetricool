@@ -26,7 +26,7 @@ cp /mnt/hd8t/yt-pub-lives/yt-pub-lives8/lives/<live_id>/clips/<arq>.mp4 ./reel.m
 
 # 2. host público (o Metricool só aceita URL direta de arquivo)
 gh release upload v1 reel.mp4 --repo linnoff88-dev/midia --clobber
-# → https://github.com/linnoff88-dev/midia/releases/download/v1/reel.mp4
+# → https://github.com/linnoff88-dev/arckhe-midia/releases/download/v1/reel.mp4
 
 # 3. agendar via MCP (no Claude Code, com o MCP conectado)
 #    createScheduledPost → blogId 6745962, providers [instagram, tiktok],
@@ -44,4 +44,4 @@ O Metricool baixa o arquivo da URL e re-hospeda no CDN dele. A URL do GitHub só
 ## Contexto
 
 Marca **arckhefuturos** · `blogId 6745962` · plano **Free**.
-Mídia hospedada em [`linnoff88-dev/midia`](https://github.com/linnoff88-dev/midia) (release `v1`).
+Mídia hospedada em [`linnoff88-dev/midia`](https://github.com/linnoff88-dev/arckhe-midia) (release `v1`).

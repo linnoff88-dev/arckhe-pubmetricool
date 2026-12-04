@@ -36,7 +36,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <div class="hero"><h1>arckhe-pubmetricool</h1><p>Publicação em redes sociais (Instagram, TikTok, YouTube…) via MCP da Metricool, a partir da linha de comando / de um agente.</p></div>
 <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-pubmetricool/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/">Guia</a></div>
 <div class="wrap">
-<p><a href="capa/capa.png">![arckhe-pubmetricool — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-pubmetricool/)</p>
+<p><a href="https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/">![arckhe-pubmetricool — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-pubmetricool/)</p>
 <h1>pubmetricool</h1>
 <p>Publicação em redes sociais (Instagram, TikTok, YouTube…) via <strong>MCP da Metricool</strong>, a partir da linha de comando / de um agente.</p>
 <p>Documenta o que foi <strong>testado de verdade</strong> em 2026-08-19 — um Reel + TikTok agendados ponta a ponta — e o desenho da integração com o pipeline <code>yt-pub-livesx</code>.</p>
@@ -46,8 +46,8 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <tr><th>[`docs/mcp-setup.md`](docs/mcp-setup.md)</th><th>Conectar o MCP, as 9 ferramentas disponíveis, dados da marca</th></tr>
 <tr><th>[`docs/publicar-video.md`](docs/publicar-video.md)</th><th>O fluxo validado: master local → host público → agendamento</th></tr>
 <tr><th>[`docs/limites.md`](docs/limites.md)</th><th>Limites de contas, de publicação, janela de analytics, MCP vs API</th></tr>
-<tr><th>[`docs/recursos.md`](docs/recursos.md)</th><th>O que dá e o que **não** dá pra fazer (responder mensagens, etc.)</th></tr>
-<tr><th>[`docs/integracao-yt-pub-livesx.md`](docs/integracao-yt-pub-livesx.md)</th><th>Proposta de integração com o pipeline de clips</th></tr>
+<tr><th>[`https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/`](https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/)</th><th>O que dá e o que **não** dá pra fazer (responder mensagens, etc.)</th></tr>
+<tr><th>[`https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/`](https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/)</th><th>Proposta de integração com o pipeline de clips</th></tr>
 <tr><th>[`docs/comparativo-blotato.md`](docs/comparativo-blotato.md)</th><th>Metricool vs Blotato — quando cada uma vale</th></tr>
 <tr><th>[`docs/comparativo-zernio.md`](docs/comparativo-zernio.md)</th><th>Zernio — API + MCP, $6/mês pro caso ARCKHÉ AI, hospeda mídia</th></tr>
 </table>
@@ -58,7 +58,7 @@ cp /mnt/hd8t/yt-pub-lives/yt-pub-lives8/lives/&lt;live_id&gt;/clips/&lt;arq&gt;.
 
 # 2. host público (o Metricool só aceita URL direta de arquivo)
 gh release upload v1 reel.mp4 --repo linnoff88-dev/midia --clobber
-# → https://github.com/linnoff88-dev/midia/releases/download/v1/reel.mp4
+# → https://github.com/linnoff88-dev/arckhe-midia/releases/download/v1/reel.mp4
 
 # 3. agendar via MCP (no Claude Code, com o MCP conectado)
 #    createScheduledPost → blogId 6745962, providers [instagram, tiktok],
@@ -68,12 +68,12 @@ gh release upload v1 reel.mp4 --repo linnoff88-dev/midia --clobber
 <h2>Estado</h2>
 <ul>
 <li>✅ <strong>Validado:</strong> conexão MCP, agendamento IG Reel + TikTok, GitHub Release como host, edição de post agendado</li>
-<li>⚠️ <strong>A validar:</strong> uso do MCP por daemon não-interativo (ver <a href="docs/integracao-yt-pub-livesx.md">integração</a>), fluxo de aprovação, se post multi-rede consome 1 ou N da cota mensal</li>
-<li>❌ <strong>Não existe:</strong> responder mensagens/comentários via MCP (ver <a href="docs/recursos.md">recursos</a>)</li>
+<li>⚠️ <strong>A validar:</strong> uso do MCP por daemon não-interativo (ver <a href="https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/">integração</a>), fluxo de aprovação, se post multi-rede consome 1 ou N da cota mensal</li>
+<li>❌ <strong>Não existe:</strong> responder mensagens/comentários via MCP (ver <a href="https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/">recursos</a>)</li>
 </ul>
 <h2>Contexto</h2>
 <p>Marca <strong>arckhefuturos</strong> · <code>blogId 6745962</code> · plano <strong>Free</strong>.</p>
-<p>Mídia hospedada em <a href="https://github.com/linnoff88-dev/midia"><code>linnoff88-dev/midia</code></a> (release <code>v1</code>).</p>
+<p>Mídia hospedada em <a href="https://github.com/linnoff88-dev/arckhe-midia"><code>linnoff88-dev/midia</code></a> (release <code>v1</code>).</p>
 </div>
 <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-pubmetricool">arckhe-pubmetricool</a></div>
 </body>
