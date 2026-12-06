@@ -1,4 +1,4 @@
-[![arckhe-pubmetricool — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pubmetricool/)
+[![arckhe-pubmetricool — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pubmetricool/guia/)
 
 # pubmetricool
 
